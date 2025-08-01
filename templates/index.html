@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Toolkit</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        form {
+            margin-bottom: 40px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        textarea, input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        .section {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            textarea {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 PDF Toolkit</h1>
+
+        <form action="/text-to-pdf" method="POST">
+            <label for="text">Convert Text to PDF</label>
+            <textarea name="text" rows="8" placeholder="Enter your text here..."></textarea>
+            <input type="submit" value="Convert to PDF">
+        </form>
+
+        <div class="section">
+            <form action="/merge-pdf" method="POST" enctype="multipart/form-data">
+                <label for="pdfs">Merge Multiple PDFs</label>
+                <input type="file" name="pdfs" multiple>
+                <input type="submit" value="Merge PDFs">
+            </form>
+        </div>
+
+        <div class="section">
+            <form action="/pdf-to-text" method="POST" enctype="multipart/form-data">
+                <label for="pdf">Extract Text from PDF</label>
+                <input type="file" name="pdf">
+                <input type="submit" value="Extract Text">
+            </form>
+        </div>
+        <div class="section">
+    <form action="/image-to-pdf" method="POST" enctype="multipart/form-data">
+        <label for="images">Convert Images to PDF</label>
+        <input type="file" name="images" multiple accept="image/*">
+        <input type="submit" value="Convert Images to PDF">
+    </form>
+</div>
+
+    </div>
+</body>
+</html>
